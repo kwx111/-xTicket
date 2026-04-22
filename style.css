@@ -414,3 +414,373 @@ a {
 .foot .redLink a {
     color: #ff2351;
 }
+
+.province-dropdown {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 200px;
+    background-color: #fff;
+    border: 1px solid #d8d8d8;
+    border-top: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 100;
+    min-width: 120px;
+}
+
+.province-dropdown .province-item {
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    transition: background-color 0.2s;
+}
+
+.province-dropdown .province-item:hover {
+    background-color: #f5f5f5;
+    color: #ff2351;
+}
+
+.loc {
+    cursor: pointer;
+}
+
+.loc:hover {
+    background-color: #f5f5f5;
+}
+
+.auth-buttons {
+    float: left;
+    margin: 25px 0;
+}
+
+.auth-buttons .login-btn {
+    display: inline-block;
+    padding: 6px 16px;
+    font-size: 14px;
+    color: #333;
+    background-color: #fff;
+    border: 1px solid #d8d8d8;
+    border-radius: 4px;
+    margin-right: 10px;
+    transition: all 0.2s;
+}
+
+.auth-buttons .login-btn:hover {
+    color: #ff2351;
+    border-color: #ff2351;
+}
+
+.auth-buttons .register-btn {
+    display: inline-block;
+    padding: 6px 16px;
+    font-size: 14px;
+    color: #fff;
+    background-color: #ff2351;
+    border: 1px solid #ff2351;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.auth-buttons .register-btn:hover {
+    background-color: #e61a47;
+    border-color: #e61a47;
+    color: #fff;
+}
+
+.app {
+    position: relative;
+    cursor: pointer;
+}
+
+.app .app-qrcode {
+    display: none;
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+}
+
+.app:hover .app-qrcode {
+    display: block;
+}
+
+.qrcode-box {
+    background: linear-gradient(135deg, #ff2351 0%, #ff4d6d 50%, #ff2351 100%);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(255, 35, 81, 0.3);
+    text-align: center;
+}
+
+.qrcode-title {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.qrcode-img {
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.qrcode-img svg {
+    display: block;
+}
+
+.qrcode-desc {
+    color: #fff;
+    font-size: 12px;
+    margin-top: 15px;
+    opacity: 0.9;
+}
+
+.nav .user {
+    margin: 0 10px;
+}
+
+.nav .user img {
+    display: none;
+}
+
+.auth-page .nav {
+    position: static;
+}
+
+.auth-page .webmain {
+    margin-top: 0;
+}
+
+.auth-container {
+    width: 400px;
+    margin: 60px auto;
+    background-color: #fff;
+    border: 1px solid #d8d8d8;
+    border-radius: 8px;
+    padding: 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.auth-container h1 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #333;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-container h1 span {
+    color: #ff2351;
+}
+
+.auth-form .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-form .form-group label {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.auth-form .form-group input {
+    width: 100%;
+    height: 44px;
+    padding: 0 15px;
+    border: 1px solid #d8d8d8;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.auth-form .form-group input:focus {
+    border-color: #ff2351;
+}
+
+.auth-form .form-group input::placeholder {
+    color: #999;
+}
+
+.auth-form .form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.auth-form .remember-me {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    color: #666;
+}
+
+.auth-form .remember-me input {
+    margin-right: 8px;
+}
+
+.auth-form .forgot-password {
+    font-size: 14px;
+    color: #ff2351;
+    text-decoration: none;
+}
+
+.auth-form .forgot-password:hover {
+    text-decoration: underline;
+}
+
+.auth-form .submit-btn {
+    width: 100%;
+    height: 48px;
+    background-color: #ff2351;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.auth-form .submit-btn:hover {
+    background-color: #e61a47;
+}
+
+.auth-container .auth-switch {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+}
+
+.auth-container .auth-switch a {
+    color: #ff2351;
+    text-decoration: none;
+}
+
+.auth-container .auth-switch a:hover {
+    text-decoration: underline;
+}
+
+.auth-page .foot {
+    position: static;
+    margin-top: 100px;
+}
+
+.auth-page body {
+    height: auto;
+    min-height: 100vh;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    margin: 25px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: #d8d8d8;
+}
+
+.auth-divider span {
+    padding: 0 15px;
+    font-size: 14px;
+    color: #999;
+}
+
+.social-login {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-login a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #f5f5f5;
+    color: #666;
+    text-decoration: none;
+    font-size: 18px;
+    transition: all 0.2s;
+}
+
+.social-login a:hover {
+    background-color: #ff2351;
+    color: #fff;
+}
+
+.auth-form .form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.auth-form .form-row .form-group {
+    flex: 1;
+}
+
+.auth-form .agreement {
+    display: flex;
+    align-items: flex-start;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.auth-form .agreement input {
+    margin-top: 3px;
+    margin-right: 8px;
+}
+
+.auth-form .agreement a {
+    color: #ff2351;
+    text-decoration: none;
+}
+
+.auth-form .agreement a:hover {
+    text-decoration: underline;
+}
+
+.verify-code {
+    display: flex;
+    gap: 10px;
+}
+
+.verify-code input {
+    flex: 1;
+}
+
+.verify-code .send-code-btn {
+    width: 120px;
+    height: 44px;
+    background-color: #f5f5f5;
+    border: 1px solid #d8d8d8;
+    border-radius: 4px;
+    font-size: 14px;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.verify-code .send-code-btn:hover {
+    background-color: #e8e8e8;
+}
+
+.verify-code .send-code-btn:disabled {
+    background-color: #fafafa;
+    color: #ccc;
+    cursor: not-allowed;
+}
