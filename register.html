@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册-小郭买票</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loc = document.querySelector('.loc');
+            const dropdown = document.getElementById('provinceDropdown');
+            const locationText = document.querySelector('.location');
+
+            if (loc && dropdown && locationText) {
+                loc.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+                });
+
+                const provinceItems = dropdown.querySelectorAll('.province-item');
+                provinceItems.forEach(item => {
+                    item.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        locationText.textContent = this.textContent;
+                        dropdown.style.display = 'none';
+                    });
+                });
+
+                document.addEventListener('click', function() {
+                    dropdown.style.display = 'none';
+                });
+            }
+        });
+    </script>
+    <div class="nav">
+        <div class="typeArea">
+            <img src="images/logo.png" alt="logo" class="logo">
+            <div class="loc">
+                <div class="location">北京</div>
+                <div class="triangle"></div>
+            </div>
+            <div id="provinceDropdown" class="province-dropdown">
+                <div class="province-item">北京</div>
+                <div class="province-item">上海</div>
+                <div class="province-item">广东</div>
+                <div class="province-item">江苏</div>
+                <div class="province-item">浙江</div>
+                <div class="province-item">四川</div>
+                <div class="province-item">湖北</div>
+                <div class="province-item">湖南</div>
+                <div class="province-item">山东</div>
+                <div class="province-item">河南</div>
+                <div class="province-item">河北</div>
+                <div class="province-item">辽宁</div>
+                <div class="province-item">陕西</div>
+                <div class="province-item">重庆</div>
+                <div class="province-item">天津</div>
+            </div>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="#">电影</a></li>
+                <li><a href="#">影院</a></li>
+                <li><a href="#">演出</a></li>
+                <li><a href="#">榜单</a></li>
+                <li><a href="#">热点</a></li>
+                <li><a href="#">商城</a></li>
+            </ul>
+            <div class="app">
+                <div class="down"> APP下载</div>
+                <div class="triangle"></div>
+                <div class="app-qrcode">
+                    <div class="qrcode-box">
+                        <div class="qrcode-title">扫码下载APP</div>
+                        <div class="qrcode-img">
+                            <svg width="150" height="150" viewBox="0 0 150 150">
+                                <rect width="150" height="150" fill="#fff"/>
+                                <g fill="#000">
+                                    <rect x="10" y="10" width="20" height="20"/>
+                                    <rect x="10" y="120" width="20" height="20"/>
+                                    <rect x="120" y="10" width="20" height="20"/>
+                                    <rect x="15" y="15" width="10" height="10" fill="#fff"/>
+                                    <rect x="125" y="15" width="10" height="10" fill="#fff"/>
+                                    <rect x="15" y="125" width="10" height="10" fill="#fff"/>
+                                    <rect x="19" y="19" width="2" height="2"/>
+                                    <rect x="129" y="19" width="2" height="2"/>
+                                    <rect x="19" y="129" width="2" height="2"/>
+                                    <rect x="40" y="10" width="5" height="5"/>
+                                    <rect x="50" y="10" width="5" height="5"/>
+                                    <rect x="60" y="10" width="5" height="5"/>
+                                    <rect x="70" y="10" width="5" height="5"/>
+                                    <rect x="80" y="10" width="5" height="5"/>
+                                    <rect x="40" y="20" width="5" height="5"/>
+                                    <rect x="55" y="20" width="5" height="5"/>
+                                    <rect x="70" y="20" width="5" height="5"/>
+                                    <rect x="85" y="20" width="5" height="5"/>
+                                    <rect x="45" y="30" width="5" height="5"/>
+                                    <rect x="55" y="30" width="5" height="5"/>
+                                    <rect x="70" y="30" width="5" height="5"/>
+                                    <rect x="85" y="30" width="5" height="5"/>
+                                    <rect x="40" y="40" width="5" height="5"/>
+                                    <rect x="50" y="40" width="5" height="5"/>
+                                    <rect x="60" y="40" width="5" height="5"/>
+                                    <rect x="75" y="40" width="5" height="5"/>
+                                    <rect x="85" y="40" width="5" height="5"/>
+                                    <rect x="45" y="50" width="5" height="5"/>
+                                    <rect x="60" y="50" width="5" height="5"/>
+                                    <rect x="75" y="50" width="5" height="5"/>
+                                    <rect x="85" y="50" width="5" height="5"/>
+                                    <rect x="40" y="60" width="5" height="5"/>
+                                    <rect x="55" y="60" width="5" height="5"/>
+                                    <rect x="70" y="60" width="5" height="5"/>
+                                    <rect x="85" y="60" width="5" height="5"/>
+                                    <rect x="45" y="70" width="5" height="5"/>
+                                    <rect x="55" y="70" width="5" height="5"/>
+                                    <rect x="65" y="70" width="5" height="5"/>
+                                    <rect x="80" y="70" width="5" height="5"/>
+                                    <rect x="10" y="40" width="5" height="5"/>
+                                    <rect x="20" y="40" width="5" height="5"/>
+                                    <rect x="10" y="50" width="5" height="5"/>
+                                    <rect x="25" y="50" width="5" height="5"/>
+                                    <rect x="15" y="60" width="5" height="5"/>
+                                    <rect x="25" y="60" width="5" height="5"/>
+                                    <rect x="10" y="70" width="5" height="5"/>
+                                    <rect x="20" y="70" width="5" height="5"/>
+                                    <rect x="100" y="40" width="5" height="5"/>
+                                    <rect x="110" y="40" width="5" height="5"/>
+                                    <rect x="105" y="50" width="5" height="5"/>
+                                    <rect x="120" y="50" width="5" height="5"/>
+                                    <rect x="100" y="60" width="5" height="5"/>
+                                    <rect x="115" y="60" width="5" height="5"/>
+                                    <rect x="105" y="70" width="5" height="5"/>
+                                    <rect x="120" y="70" width="5" height="5"/>
+                                    <rect x="10" y="80" width="5" height="5"/>
+                                    <rect x="20" y="80" width="5" height="5"/>
+                                    <rect x="30" y="80" width="5" height="5"/>
+                                    <rect x="10" y="90" width="5" height="5"/>
+                                    <rect x="25" y="90" width="5" height="5"/>
+                                    <rect x="15" y="100" width="5" height="5"/>
+                                    <rect x="30" y="100" width="5" height="5"/>
+                                    <rect x="10" y="110" width="5" height="5"/>
+                                    <rect x="25" y="110" width="5" height="5"/>
+                                    <rect x="40" y="80" width="5" height="5"/>
+                                    <rect x="50" y="80" width="5" height="5"/>
+                                    <rect x="65" y="80" width="5" height="5"/>
+                                    <rect x="80" y="80" width="5" height="5"/>
+                                    <rect x="45" y="90" width="5" height="5"/>
+                                    <rect x="60" y="90" width="5" height="5"/>
+                                    <rect x="75" y="90" width="5" height="5"/>
+                                    <rect x="85" y="90" width="5" height="5"/>
+                                    <rect x="40" y="100" width="5" height="5"/>
+                                    <rect x="55" y="100" width="5" height="5"/>
+                                    <rect x="70" y="100" width="5" height="5"/>
+                                    <rect x="80" y="100" width="5" height="5"/>
+                                    <rect x="45" y="110" width="5" height="5"/>
+                                    <rect x="60" y="110" width="5" height="5"/>
+                                    <rect x="75" y="110" width="5" height="5"/>
+                                    <rect x="85" y="110" width="5" height="5"/>
+                                    <rect x="100" y="80" width="5" height="5"/>
+                                    <rect x="115" y="80" width="5" height="5"/>
+                                    <rect x="105" y="90" width="5" height="5"/>
+                                    <rect x="120" y="90" width="5" height="5"/>
+                                    <rect x="100" y="100" width="5" height="5"/>
+                                    <rect x="115" y="100" width="5" height="5"/>
+                                    <rect x="105" y="110" width="5" height="5"/>
+                                    <rect x="120" y="110" width="5" height="5"/>
+                                    <rect x="40" y="120" width="5" height="5"/>
+                                    <rect x="50" y="120" width="5" height="5"/>
+                                    <rect x="60" y="120" width="5" height="5"/>
+                                    <rect x="70" y="120" width="5" height="5"/>
+                                    <rect x="80" y="120" width="5" height="5"/>
+                                    <rect x="40" y="130" width="5" height="5"/>
+                                    <rect x="55" y="130" width="5" height="5"/>
+                                    <rect x="70" y="130" width="5" height="5"/>
+                                    <rect x="85" y="130" width="5" height="5"/>
+                                    <rect x="100" y="120" width="5" height="5"/>
+                                    <rect x="110" y="120" width="5" height="5"/>
+                                    <rect x="105" y="130" width="5" height="5"/>
+                                    <rect x="120" y="130" width="5" height="5"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="qrcode-desc">新用户注册立减10元</div>
+                    </div>
+                </div>
+            </div>
+            <div class="searchBox">
+                <input type="text" name="search" id="search" placeholder="找片、找影院、找演员">
+                <button></button>
+            </div>
+            <div class="user">
+                <div class="auth-buttons">
+                    <a href="login.html" class="login-btn">登录</a>
+                    <a href="register.html" class="register-btn">注册</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-container">
+        <h1>欢迎注册<span>小郭买票</span></h1>
+        <form class="auth-form">
+            <div class="form-group">
+                <label>手机号</label>
+                <input type="tel" placeholder="请输入手机号">
+            </div>
+            <div class="form-group">
+                <label>验证码</label>
+                <div class="verify-code">
+                    <input type="text" placeholder="请输入验证码">
+                    <button type="button" class="send-code-btn">获取验证码</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>设置密码</label>
+                <input type="password" placeholder="请设置6-16位密码">
+            </div>
+            <div class="form-group">
+                <label>确认密码</label>
+                <input type="password" placeholder="请再次输入密码">
+            </div>
+            <div class="agreement">
+                <input type="checkbox">
+                <span>我已阅读并同意<a href="#">《用户服务协议》</a>和<a href="#">《隐私政策》</a></span>
+            </div>
+            <button type="submit" class="submit-btn">注册</button>
+        </form>
+
+        <div class="auth-divider">
+            <span>其他注册方式</span>
+        </div>
+
+        <div class="social-login">
+            <a href="#" title="微信登录">微</a>
+            <a href="#" title="QQ登录">Q</a>
+            <a href="#" title="微博登录">微</a>
+        </div>
+
+        <div class="auth-switch">
+            已有账号？<a href="login.html">立即登录</a>
+        </div>
+    </div>
+
+    <div class="foot">
+        <div class="text">
+            <div class="redLink">
+                <h3>关于猫眼:</h3>
+                <a href="">关于我们</a>|
+                <a href="">管理团队</a>|
+                <a href="">投资者关系</a>
+                <h3>友情链接:</h3>
+                <a href="">美团网</a>|
+                <a href="">格瓦拉</a>|
+                <a href="">美团下载</a>|
+                <a href="">欢喜首映</a>
+            </div>
+
+            <p>
+                用户举报/涉未成年人有害信息举报邮箱：tousujubao@meituan.com 舞弊线索举报邮箱：wubijubao@maoyan.com
+            </p>
+            <p>
+                中华人民共和国增值电信业务经营许可证 京B2-20190350 | 营业性演出许可证 京演（机构）（2019）4094号
+            </p>
+
+            <p>广播电视节目制作经营许可证 （京）字第08478号 | 网络文化经营许可证 京网文（2019）3837-369号</p>
+
+            <p>
+                猫眼用户服务协议 | 猫眼平台交易规则总则 | 隐私政策
+            </p>
+
+            <p>
+                京公网安备 11010102003232号 | 京ICP备16022489号-1
+            </p>
+            <p>
+                北京猫眼文化传媒有限公司
+            </p>
+            <p>
+                ©2022 猫眼电影 www.maoyan.com
+            </p>
+            <a href=""><img src="images/foot1.png" alt=""></a>
+            <a href=""><img src="images/foot2.png" alt=""></a>
+            <a href=""><img src="images/foot3.png" alt=""></a>
+        </div>
+    </div>
+</body>
+
+</html>
