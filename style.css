@@ -514,8 +514,8 @@ a {
 }
 
 .auth-buttons-right {
-    float: left;
-    margin: 25px 0 25px 15px;
+    float: right;
+    margin: 25px 0 25px 20px;
 }
 
 .app {
