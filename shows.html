@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>演出 - 小郭买票-专业电影票代购平台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loc = document.querySelector('.loc');
+            const dropdown = document.getElementById('provinceDropdown');
+            const locationText = document.querySelector('.location');
+
+            loc.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+            });
+
+            const provinceItems = dropdown.querySelectorAll('.province-item');
+            provinceItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    locationText.textContent = this.textContent;
+                    dropdown.style.display = 'none';
+                });
+            });
+
+            document.addEventListener('click', function() {
+                dropdown.style.display = 'none';
+            });
+        });
+    </script>
+    <!-- 导航栏 -->
+    <div class="nav">
+        <div class="typeArea">
+            <img src="images/logo.png" alt="logo" class="logo">
+            <div class="loc">
+                <div class="location">北京</div>
+                <div class="triangle"></div>
+            </div>
+            <div id="provinceDropdown" class="province-dropdown">
+                <div class="province-group">
+                    <div class="province-title">直辖市</div>
+                    <div class="province-item">北京</div>
+                    <div class="province-item">上海</div>
+                    <div class="province-item">天津</div>
+                    <div class="province-item">重庆</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华北地区</div>
+                    <div class="province-item">河北</div>
+                    <div class="province-item">山西</div>
+                    <div class="province-item">内蒙古</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">东北地区</div>
+                    <div class="province-item">辽宁</div>
+                    <div class="province-item">吉林</div>
+                    <div class="province-item">黑龙江</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华东地区</div>
+                    <div class="province-item">江苏</div>
+                    <div class="province-item">浙江</div>
+                    <div class="province-item">安徽</div>
+                    <div class="province-item">福建</div>
+                    <div class="province-item">江西</div>
+                    <div class="province-item">山东</div>
+                    <div class="province-item">台湾</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华中地区</div>
+                    <div class="province-item">河南</div>
+                    <div class="province-item">湖北</div>
+                    <div class="province-item">湖南</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华南地区</div>
+                    <div class="province-item">广东</div>
+                    <div class="province-item">广西</div>
+                    <div class="province-item">海南</div>
+                    <div class="province-item">香港</div>
+                    <div class="province-item">澳门</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">西南地区</div>
+                    <div class="province-item">四川</div>
+                    <div class="province-item">贵州</div>
+                    <div class="province-item">云南</div>
+                    <div class="province-item">西藏</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">西北地区</div>
+                    <div class="province-item">陕西</div>
+                    <div class="province-item">甘肃</div>
+                    <div class="province-item">青海</div>
+                    <div class="province-item">宁夏</div>
+                    <div class="province-item">新疆</div>
+                </div>
+            </div>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="movies.html">电影</a></li>
+                <li><a href="cinemas.html">影院</a></li>
+                <li class="selected"><a href="shows.html">演出</a></li>
+                <li><a href="ranking.html">榜单</a></li>
+                <li><a href="hot.html">热点</a></li>
+                <li><a href="mall.html">商城</a></li>
+            </ul>
+            <div class="app">
+                <div class="down"> APP下载</div>
+                <div class="triangle"></div>
+                <div class="app-qrcode">
+                    <div class="qrcode-box">
+                        <div class="qrcode-title">扫码下载APP</div>
+                        <div class="qrcode-img">
+                            <svg width="150" height="150" viewBox="0 0 150 150">
+                                <rect width="150" height="150" fill="#fff"/>
+                                <g fill="#000">
+                                    <rect x="10" y="10" width="20" height="20"/>
+                                    <rect x="10" y="120" width="20" height="20"/>
+                                    <rect x="120" y="10" width="20" height="20"/>
+                                    <rect x="15" y="15" width="10" height="10" fill="#fff"/>
+                                    <rect x="125" y="15" width="10" height="10" fill="#fff"/>
+                                    <rect x="15" y="125" width="10" height="10" fill="#fff"/>
+                                    <rect x="19" y="19" width="2" height="2"/>
+                                    <rect x="129" y="19" width="2" height="2"/>
+                                    <rect x="19" y="129" width="2" height="2"/>
+                                    <rect x="40" y="10" width="5" height="5"/>
+                                    <rect x="50" y="10" width="5" height="5"/>
+                                    <rect x="60" y="10" width="5" height="5"/>
+                                    <rect x="70" y="10" width="5" height="5"/>
+                                    <rect x="80" y="10" width="5" height="5"/>
+                                    <rect x="40" y="20" width="5" height="5"/>
+                                    <rect x="55" y="20" width="5" height="5"/>
+                                    <rect x="70" y="20" width="5" height="5"/>
+                                    <rect x="85" y="20" width="5" height="5"/>
+                                    <rect x="45" y="30" width="5" height="5"/>
+                                    <rect x="55" y="30" width="5" height="5"/>
+                                    <rect x="70" y="30" width="5" height="5"/>
+                                    <rect x="85" y="30" width="5" height="5"/>
+                                    <rect x="40" y="40" width="5" height="5"/>
+                                    <rect x="50" y="40" width="5" height="5"/>
+                                    <rect x="60" y="40" width="5" height="5"/>
+                                    <rect x="75" y="40" width="5" height="5"/>
+                                    <rect x="85" y="40" width="5" height="5"/>
+                                    <rect x="45" y="50" width="5" height="5"/>
+                                    <rect x="60" y="50" width="5" height="5"/>
+                                    <rect x="75" y="50" width="5" height="5"/>
+                                    <rect x="85" y="50" width="5" height="5"/>
+                                    <rect x="40" y="60" width="5" height="5"/>
+                                    <rect x="55" y="60" width="5" height="5"/>
+                                    <rect x="70" y="60" width="5" height="5"/>
+                                    <rect x="85" y="60" width="5" height="5"/>
+                                    <rect x="45" y="70" width="5" height="5"/>
+                                    <rect x="55" y="70" width="5" height="5"/>
+                                    <rect x="65" y="70" width="5" height="5"/>
+                                    <rect x="80" y="70" width="5" height="5"/>
+                                    <rect x="10" y="40" width="5" height="5"/>
+                                    <rect x="20" y="40" width="5" height="5"/>
+                                    <rect x="10" y="50" width="5" height="5"/>
+                                    <rect x="25" y="50" width="5" height="5"/>
+                                    <rect x="15" y="60" width="5" height="5"/>
+                                    <rect x="25" y="60" width="5" height="5"/>
+                                    <rect x="10" y="70" width="5" height="5"/>
+                                    <rect x="20" y="70" width="5" height="5"/>
+                                    <rect x="100" y="40" width="5" height="5"/>
+                                    <rect x="110" y="40" width="5" height="5"/>
+                                    <rect x="105" y="50" width="5" height="5"/>
+                                    <rect x="120" y="50" width="5" height="5"/>
+                                    <rect x="100" y="60" width="5" height="5"/>
+                                    <rect x="115" y="60" width="5" height="5"/>
+                                    <rect x="105" y="70" width="5" height="5"/>
+                                    <rect x="120" y="70" width="5" height="5"/>
+                                    <rect x="10" y="80" width="5" height="5"/>
+                                    <rect x="20" y="80" width="5" height="5"/>
+                                    <rect x="30" y="80" width="5" height="5"/>
+                                    <rect x="10" y="90" width="5" height="5"/>
+                                    <rect x="25" y="90" width="5" height="5"/>
+                                    <rect x="15" y="100" width="5" height="5"/>
+                                    <rect x="30" y="100" width="5" height="5"/>
+                                    <rect x="10" y="110" width="5" height="5"/>
+                                    <rect x="25" y="110" width="5" height="5"/>
+                                    <rect x="40" y="80" width="5" height="5"/>
+                                    <rect x="50" y="80" width="5" height="5"/>
+                                    <rect x="65" y="80" width="5" height="5"/>
+                                    <rect x="80" y="80" width="5" height="5"/>
+                                    <rect x="45" y="90" width="5" height="5"/>
+                                    <rect x="60" y="90" width="5" height="5"/>
+                                    <rect x="75" y="90" width="5" height="5"/>
+                                    <rect x="85" y="90" width="5" height="5"/>
+                                    <rect x="40" y="100" width="5" height="5"/>
+                                    <rect x="55" y="100" width="5" height="5"/>
+                                    <rect x="70" y="100" width="5" height="5"/>
+                                    <rect x="80" y="100" width="5" height="5"/>
+                                    <rect x="45" y="110" width="5" height="5"/>
+                                    <rect x="60" y="110" width="5" height="5"/>
+                                    <rect x="75" y="110" width="5" height="5"/>
+                                    <rect x="85" y="110" width="5" height="5"/>
+                                    <rect x="100" y="80" width="5" height="5"/>
+                                    <rect x="115" y="80" width="5" height="5"/>
+                                    <rect x="105" y="90" width="5" height="5"/>
+                                    <rect x="120" y="90" width="5" height="5"/>
+                                    <rect x="100" y="100" width="5" height="5"/>
+                                    <rect x="115" y="100" width="5" height="5"/>
+                                    <rect x="105" y="110" width="5" height="5"/>
+                                    <rect x="120" y="110" width="5" height="5"/>
+                                    <rect x="40" y="120" width="5" height="5"/>
+                                    <rect x="50" y="120" width="5" height="5"/>
+                                    <rect x="60" y="120" width="5" height="5"/>
+                                    <rect x="70" y="120" width="5" height="5"/>
+                                    <rect x="80" y="120" width="5" height="5"/>
+                                    <rect x="40" y="130" width="5" height="5"/>
+                                    <rect x="55" y="130" width="5" height="5"/>
+                                    <rect x="70" y="130" width="5" height="5"/>
+                                    <rect x="85" y="130" width="5" height="5"/>
+                                    <rect x="100" y="120" width="5" height="5"/>
+                                    <rect x="110" y="120" width="5" height="5"/>
+                                    <rect x="105" y="130" width="5" height="5"/>
+                                    <rect x="120" y="130" width="5" height="5"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="qrcode-desc">新用户注册立减10元</div>
+                    </div>
+                </div>
+            </div>
+            <div class="searchBox">
+                <input type="text" name="search" id="search" placeholder="找演出、找场馆">
+                <button></button>
+            </div>
+            <div class="auth-buttons-right">
+                <a href="login.html" class="login-btn">登录</a>
+                <a href="register.html" class="register-btn">注册</a>
+            </div>
+        </div>
+    </div>
+    <!-- 导航栏结束 -->
+    <!-- 网页主体 -->
+    <div class="webmain">
+        <!-- 演出分类导航 -->
+        <div class="show-filters">
+            <div class="filter-item">
+                <span class="filter-label">类型：</span>
+                <a href="#" class="active">全部</a>
+                <a href="#">演唱会</a>
+                <a href="#">话剧</a>
+                <a href="#">音乐剧</a>
+                <a href="#">展览</a>
+                <a href="#">儿童亲子</a>
+                <a href="#">舞蹈芭蕾</a>
+                <a href="#">体育赛事</a>
+            </div>
+            <div class="filter-item">
+                <span class="filter-label">时间：</span>
+                <a href="#" class="active">全部</a>
+                <a href="#">今天</a>
+                <a href="#">明天</a>
+                <a href="#">本周末</a>
+                <a href="#">下周</a>
+            </div>
+        </div>
+        <!-- 演出列表 -->
+        <div class="show-list-container">
+            <div class="show-section">
+                <h2 class="section-title">热门演出</h2>
+                <div class="show-grid">
+                    <div class="show-card">
+                        <div class="show-image">
+                            <img src="images/mov.jpg" alt="演出海报">
+                            <div class="show-tag">演唱会</div>
+                        </div>
+                        <div class="show-info">
+                            <h3>周杰伦2024嘉年华世界巡回演唱会</h3>
+                            <p class="show-venue">北京工人体育场</p>
+                            <p class="show-date">2024.09.15 - 09.17</p>
+                            <div class="show-price">
+                                <span class="price">¥580</span>
+                                <span class="original-price">起</span>
+                            </div>
+                        </div>
+                        <button class="buy-ticket-btn">立即购票</button>
+                    </div>
+                    <div class="show-card">
+                        <div class="show-image">
+                            <img src="images/mov2.jpg" alt="演出海报">
+                            <div class="show-tag">话剧</div>
+                        </div>
+                        <div class="show-info">
+                            <h3>开心麻花爆笑舞台剧《乌龙山伯爵》</h3>
+                            <p class="show-venue">海淀剧院</p>
+                            <p class="show-date">2024.08.20 - 08.25</p>
+                            <div class="show-price">
+                                <span class="price">¥180</span>
+                                <span class="original-price">起</span>
+                            </div>
+                        </div>
+                        <button class="buy-ticket-btn">立即购票</button>
+                    </div>
+                    <div class="show-card">
+                        <div class="show-image">
+                            <img src="images/mov3.jpg" alt="演出海报">
+                            <div class="show-tag">音乐剧</div>
+                        </div>
+                        <div class="show-info">
+                            <h3>百老汇原版音乐剧《汉密尔顿》</h3>
+                            <p class="show-venue">天桥艺术中心</p>
+                            <p class="show-date">2024.09.01 - 09.15</p>
+                            <div class="show-price">
+                                <span class="price">¥380</span>
+                                <span class="original-price">起</span>
+                            </div>
+                        </div>
+                        <button class="buy-ticket-btn">立即购票</button>
+                    </div>
+                    <div class="show-card">
+                        <div class="show-image">
+                            <img src="images/mov4.jpg" alt="演出海报">
+                            <div class="show-tag">展览</div>
+                        </div>
+                        <div class="show-info">
+                            <h3>梵高沉浸式光影艺术展</h3>
+                            <p class="show-venue">今日美术馆</p>
+                            <p class="show-date">2024.07.01 - 10.31</p>
+                            <div class="show-price">
+                                <span class="price">¥120</span>
+                                <span class="original-price">起</span>
+                            </div>
+                        </div>
+                        <button class="buy-ticket-btn">立即购票</button>
+                    </div>
+                    <div class="show-card">
+                        <div class="show-image">
+                            <img src="images/mov5.jpg" alt="演出海报">
+                            <div class="show-tag">儿童亲子</div>
+                        </div>
+                        <div class="show-info">
+                            <h3>迪士尼冰上嘉年华</h3>
+                            <p class="show-venue">首都体育馆</p>
+                            <p class="show-date">2024.10.01 - 10.05</p>
+                            <div class="show-price">
+                                <span class="price">¥280</span>
+                                <span class="original-price">起</span>
+                            </div>
+                        </div>
+                        <button class="buy-ticket-btn">立即购票</button>
+                    </div>
+                    <div class="show-card">
+                        <div class="show-image">
+                            <img src="images/mov6.jpg" alt="演出海报">
+                            <div class="show-tag">演唱会</div>
+                        </div>
+                        <div class="show-info">
+                            <h3>五月天人生无限公司巡回演唱会</h3>
+                            <p class="show-venue">鸟巢体育场</p>
+                            <p class="show-date">2024.08.25 - 08.26</p>
+                            <div class="show-price">
+                                <span class="price">¥480</span>
+                                <span class="original-price">起</span>
+                            </div>
+                        </div>
+                        <button class="buy-ticket-btn">立即购票</button>
+                    </div>
+                </div>
+            </div>
+            <div class="show-section">
+                <h2 class="section-title">即将上演</h2>
+                <div class="show-grid">
+                    <div class="show-card">
+                        <div class="show-image">
+                            <img src="images/mov7.jpg" alt="演出海报">
+                            <div class="show-tag">演唱会</div>
+                        </div>
+                        <div class="show-info">
+                            <h3>林俊杰2024圣所世界巡回演唱会</h3>
+                            <p class="show-venue">凯迪拉克中心</p>
+                            <p class="show-date">2024.11.10 - 11.11</p>
+                            <div class="show-price">
+                                <span class="price">¥380</span>
+                                <span class="original-price">起</span>
+                            </div>
+                        </div>
+                        <button class="wish-btn">想看</button>
+                    </div>
+                    <div class="show-card">
+                        <div class="show-image">
+                            <img src="images/mov8.jpg" alt="演出海报">
+                            <div class="show-tag">舞蹈芭蕾</div>
+                        </div>
+                        <div class="show-info">
+                            <h3>中央芭蕾舞团《天鹅湖》</h3>
+                            <p class="show-venue">国家大剧院</p>
+                            <p class="show-date">2024.12.20 - 12.25</p>
+                            <div class="show-price">
+                                <span class="price">¥280</span>
+                                <span class="original-price">起</span>
+                            </div>
+                        </div>
+                        <button class="wish-btn">想看</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 网页底部栏 -->
+    <div class="foot">
+        <div class="text">
+            <div class="redLink">
+                <h3>关于猫眼:</h3>
+                <a href="">关于我们</a>|
+                <a href="">管理团队</a>|
+                <a href="">投资者关系</a>
+                <h3>友情链接:</h3>
+                <a href="">美团网</a>|
+                <a href="">格瓦拉</a>|
+                <a href="">美团下载</a>|
+                <a href="">欢喜首映</a>
+            </div>
+
+            <p>
+                用户举报/涉未成年人有害信息举报邮箱：tousujubao@meituan.com 舞弊线索举报邮箱：wubijubao@maoyan.com
+            </p>
+            <p>
+                中华人民共和国增值电信业务经营许可证 京B2-20190350 | 营业性演出许可证 京演（机构）（2019）4094号
+            </p>
+
+            <p>广播电视节目制作经营许可证 （京）字第08478号 | 网络文化经营许可证 京网文（2019）3837-369号</p>
+
+            <p>
+                猫眼用户服务协议 | 猫眼平台交易规则总则 | 隐私政策
+            </p>
+
+            <p>
+                京公网安备 11010102003232号 | 京ICP备16022489号-1
+            </p>
+            <p>
+                北京猫眼文化传媒有限公司
+            </p>
+            <p>
+                ©2022 猫眼电影 www.maoyan.com
+            </p>
+            <a href=""><img src="images/foot1.png" alt=""></a>
+            <a href=""><img src="images/foot2.png" alt=""></a>
+            <a href=""><img src="images/foot3.png" alt=""></a>
+        </div>
+    </div>
+</body>
+
+</html>
