@@ -1795,3 +1795,137 @@ a {
     opacity: 0.9;
     margin-top: 5px;
 }
+
+/* 垂直分割线样式 */
+.vertical-divider {
+    position: absolute;
+    left: 740px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: #e8e8e8;
+    z-index: 1;
+}
+
+/* 底部分割线样式 */
+.bottom-divider {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background-color: #e8e8e8;
+}
+
+/* 调整webmain为相对定位 */
+.webmain {
+    position: relative;
+}
+
+/* 登录注册文字按钮样式（在全部按钮左侧） */
+.auth-buttons-main {
+    position: absolute;
+    right: 80px;
+    top: 0;
+    line-height: 35px;
+}
+
+.auth-buttons-main .login-text-btn,
+.auth-buttons-main .register-text-btn {
+    display: inline-block;
+    font-size: 14px;
+    color: #ff2351;
+    text-decoration: none;
+    padding: 0 12px;
+    transition: color 0.3s ease;
+}
+
+.auth-buttons-main .login-text-btn:hover,
+.auth-buttons-main .register-text-btn:hover {
+    color: #0066cc;
+}
+
+.auth-buttons-main .login-text-btn::after {
+    content: '';
+    display: inline-block;
+    width: 1px;
+    height: 12px;
+    background-color: #e8e8e8;
+    margin-left: 12px;
+    vertical-align: middle;
+}
+
+/* 搜索结果页面样式 */
+.search-result-header {
+    width: 1200px;
+    margin: 0 auto 30px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.search-result-header h1 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.search-result-header h1 span {
+    color: #ff2351;
+}
+
+.search-result-header .result-count {
+    font-size: 14px;
+    color: #999;
+}
+
+.search-result-header .highlight {
+    color: #ff2351;
+    font-weight: 600;
+}
+
+/* 全部电影页面样式 */
+.all-movies-header {
+    width: 1200px;
+    margin: 0 auto 30px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.all-movies-header h1 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.all-movies-header .movie-count {
+    font-size: 14px;
+    color: #999;
+}
+
+/* 调整电影网格以容纳12部电影（3行4列） */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+/* 调整搜索和全部电影页面的body高度 */
+body {
+    position: relative;
+    min-height: 1600px;
+    height: auto;
+}
+
+/* 确保footer始终在底部 */
+.foot {
+    position: static;
+    margin-top: 60px;
+}
+
+/* 调整搜索页面webmain样式 */
+.search-page .webmain,
+.all-movies-page .webmain {
+    margin-top: 40px;
+}

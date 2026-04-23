@@ -233,7 +233,7 @@
             </div>
             <div class="searchBox">
                 <input type="text" name="search" id="search" placeholder="找片、找影院、找演员">
-                <button></button>
+                <button onclick="window.location.href='search.html?q=' + encodeURIComponent(document.getElementById('search').value)"></button>
             </div>
             <div class="auth-buttons-right">
                 <a href="login.html" class="login-btn">登录</a>
