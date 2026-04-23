@@ -1807,13 +1807,24 @@ a {
     z-index: 1;
 }
 
+/* 标题区域水平分割线（全部与今日票房中间位置） */
+.title-divider {
+    position: absolute;
+    left: 0;
+    top: 50px;
+    width: 100%;
+    height: 2px;
+    background-color: #e8e8e8;
+    z-index: 2;
+}
+
 /* 底部分割线样式 */
 .bottom-divider {
     position: absolute;
     left: 0;
     bottom: 0;
     width: 100%;
-    height: 1px;
+    height: 2px;
     background-color: #e8e8e8;
 }
 
@@ -1911,18 +1922,7 @@ a {
     gap: 25px;
 }
 
-/* 调整搜索和全部电影页面的body高度 */
-body {
-    position: relative;
-    min-height: 1600px;
-    height: auto;
-}
 
-/* 确保footer始终在底部 */
-.foot {
-    position: static;
-    margin-top: 60px;
-}
 
 /* 调整搜索页面webmain样式 */
 .search-page .webmain,
