@@ -15,10 +15,31 @@
             const loc = document.querySelector('.loc');
             const dropdown = document.getElementById('provinceDropdown');
             const locationText = document.querySelector('.location');
+            const carouselPrevBtn = document.querySelector('.carousel-btn.prev');
+            const carouselNextBtn = document.querySelector('.carousel-btn.next');
+            const carouselDots = document.querySelector('.carousel-dots');
+
+            function toggleCarouselControls(show) {
+                if (carouselPrevBtn) {
+                    carouselPrevBtn.style.visibility = show ? 'visible' : 'hidden';
+                }
+                if (carouselNextBtn) {
+                    carouselNextBtn.style.visibility = show ? 'visible' : 'hidden';
+                }
+                if (carouselDots) {
+                    carouselDots.style.visibility = show ? 'visible' : 'hidden';
+                }
+            }
 
             loc.addEventListener('click', function(e) {
                 e.stopPropagation();
-                dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+                if (dropdown.style.display === 'block') {
+                    dropdown.style.display = 'none';
+                    toggleCarouselControls(true);
+                } else {
+                    dropdown.style.display = 'block';
+                    toggleCarouselControls(false);
+                }
             });
 
             const provinceItems = dropdown.querySelectorAll('.province-item');
@@ -27,11 +48,13 @@
                     e.stopPropagation();
                     locationText.textContent = this.textContent;
                     dropdown.style.display = 'none';
+                    toggleCarouselControls(true);
                 });
             });
 
             document.addEventListener('click', function() {
                 dropdown.style.display = 'none';
+                toggleCarouselControls(true);
             });
         });
     </script>
