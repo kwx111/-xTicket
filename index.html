@@ -329,11 +329,7 @@
             </div>
             <div class="searchBox">
                 <input type="text" name="search" id="search" placeholder="找片、找影院、找演员">
-                <button></button>
-            </div>
-            <div class="auth-buttons-right">
-                <a href="login.html" class="login-btn">登录</a>
-                <a href="register.html" class="register-btn">注册</a>
+                <button onclick="window.location.href='search.html?q=' + encodeURIComponent(document.getElementById('search').value)"></button>
             </div>
         </div>
     </div>
@@ -387,53 +383,51 @@
             <div class="hot">
                 <div class="subtitle">
                     <h2>正在热映（12部）</h2>
-                    <a href="#">全部&gt;</a>
+                    <div class="auth-buttons-main">
+                        <a href="login.html" class="login-text-btn">登录</a>
+                        <a href="register.html" class="register-text-btn">注册</a>
+                    </div>
+                    <a href="all-movies.html">全部&gt;</a>
                 </div>
                 <div class="movies">
                     <a href="#" class="first">
                         <img src="images/mov.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#">
                         <img src="images/mov2.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#">
                         <img src="images/mov3.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#">
                         <img src="images/mov4.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#" class="first">
                         <img src="images/mov5.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#">
                         <img src="images/mov6.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#">
                         <img src="images/mov7.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#">
                         <img src="images/mov8.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                 </div>
 
             </div>
         </div>
+        <!-- 分割线 -->
+        <div class="vertical-divider"></div>
         <!-- 右侧 -->
         <div class="rightside">
             <!-- 今日票房板块 -->
@@ -487,7 +481,7 @@
             </div>
             <!-- 今日票房板块结束 -->
         </div>
-
+        <div class="bottom-divider"></div>
     </div>
     <!-- 网页底部栏 -->
     <div class="foot">
