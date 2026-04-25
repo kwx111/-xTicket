@@ -15,10 +15,31 @@
             const loc = document.querySelector('.loc');
             const dropdown = document.getElementById('provinceDropdown');
             const locationText = document.querySelector('.location');
+            const carouselPrevBtn = document.querySelector('.carousel-btn.prev');
+            const carouselNextBtn = document.querySelector('.carousel-btn.next');
+            const carouselDots = document.querySelector('.carousel-dots');
+
+            function toggleCarouselControls(show) {
+                if (carouselPrevBtn) {
+                    carouselPrevBtn.style.visibility = show ? 'visible' : 'hidden';
+                }
+                if (carouselNextBtn) {
+                    carouselNextBtn.style.visibility = show ? 'visible' : 'hidden';
+                }
+                if (carouselDots) {
+                    carouselDots.style.visibility = show ? 'visible' : 'hidden';
+                }
+            }
 
             loc.addEventListener('click', function(e) {
                 e.stopPropagation();
-                dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+                if (dropdown.style.display === 'block') {
+                    dropdown.style.display = 'none';
+                    toggleCarouselControls(true);
+                } else {
+                    dropdown.style.display = 'block';
+                    toggleCarouselControls(false);
+                }
             });
 
             const provinceItems = dropdown.querySelectorAll('.province-item');
@@ -27,12 +48,88 @@
                     e.stopPropagation();
                     locationText.textContent = this.textContent;
                     dropdown.style.display = 'none';
+                    toggleCarouselControls(true);
                 });
             });
 
             document.addEventListener('click', function() {
                 dropdown.style.display = 'none';
+                toggleCarouselControls(true);
             });
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.carousel-dots .dot');
+            const prevBtn = document.querySelector('.carousel-btn.prev');
+            const nextBtn = document.querySelector('.carousel-btn.next');
+            let currentSlide = 0;
+            let autoSlideInterval;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active');
+                    dots[i].classList.remove('active');
+                });
+                
+                if (index >= slides.length) {
+                    currentSlide = 0;
+                } else if (index < 0) {
+                    currentSlide = slides.length - 1;
+                } else {
+                    currentSlide = index;
+                }
+                
+                slides[currentSlide].classList.add('active');
+                dots[currentSlide].classList.add('active');
+            }
+
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+
+            function prevSlide() {
+                showSlide(currentSlide - 1);
+            }
+
+            function startAutoSlide() {
+                autoSlideInterval = setInterval(nextSlide, 3000);
+            }
+
+            function stopAutoSlide() {
+                clearInterval(autoSlideInterval);
+            }
+
+            if (prevBtn && nextBtn) {
+                prevBtn.addEventListener('click', function() {
+                    stopAutoSlide();
+                    prevSlide();
+                    startAutoSlide();
+                });
+
+                nextBtn.addEventListener('click', function() {
+                    stopAutoSlide();
+                    nextSlide();
+                    startAutoSlide();
+                });
+            }
+
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    stopAutoSlide();
+                    showSlide(index);
+                    startAutoSlide();
+                });
+            });
+
+            const carouselContainer = document.querySelector('.carousel-container');
+            if (carouselContainer) {
+                carouselContainer.addEventListener('mouseenter', stopAutoSlide);
+                carouselContainer.addEventListener('mouseleave', startAutoSlide);
+            }
+
+            startAutoSlide();
         });
     </script>
     <!-- 导航栏 -->
@@ -44,30 +141,73 @@
                 <div class="triangle"></div>
             </div>
             <div id="provinceDropdown" class="province-dropdown">
-                <div class="province-item">北京</div>
-                <div class="province-item">上海</div>
-                <div class="province-item">广东</div>
-                <div class="province-item">江苏</div>
-                <div class="province-item">浙江</div>
-                <div class="province-item">四川</div>
-                <div class="province-item">湖北</div>
-                <div class="province-item">湖南</div>
-                <div class="province-item">山东</div>
-                <div class="province-item">河南</div>
-                <div class="province-item">河北</div>
-                <div class="province-item">辽宁</div>
-                <div class="province-item">陕西</div>
-                <div class="province-item">重庆</div>
-                <div class="province-item">天津</div>
+                <div class="province-group">
+                    <div class="province-title">直辖市</div>
+                    <div class="province-item">北京</div>
+                    <div class="province-item">上海</div>
+                    <div class="province-item">天津</div>
+                    <div class="province-item">重庆</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华北地区</div>
+                    <div class="province-item">河北</div>
+                    <div class="province-item">山西</div>
+                    <div class="province-item">内蒙古</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">东北地区</div>
+                    <div class="province-item">辽宁</div>
+                    <div class="province-item">吉林</div>
+                    <div class="province-item">黑龙江</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华东地区</div>
+                    <div class="province-item">江苏</div>
+                    <div class="province-item">浙江</div>
+                    <div class="province-item">安徽</div>
+                    <div class="province-item">福建</div>
+                    <div class="province-item">江西</div>
+                    <div class="province-item">山东</div>
+                    <div class="province-item">台湾</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华中地区</div>
+                    <div class="province-item">河南</div>
+                    <div class="province-item">湖北</div>
+                    <div class="province-item">湖南</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华南地区</div>
+                    <div class="province-item">广东</div>
+                    <div class="province-item">广西</div>
+                    <div class="province-item">海南</div>
+                    <div class="province-item">香港</div>
+                    <div class="province-item">澳门</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">西南地区</div>
+                    <div class="province-item">四川</div>
+                    <div class="province-item">贵州</div>
+                    <div class="province-item">云南</div>
+                    <div class="province-item">西藏</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">西北地区</div>
+                    <div class="province-item">陕西</div>
+                    <div class="province-item">甘肃</div>
+                    <div class="province-item">青海</div>
+                    <div class="province-item">宁夏</div>
+                    <div class="province-item">新疆</div>
+                </div>
             </div>
             <ul>
                 <li class="selected"><a href="index.html">首页</a></li>
-                <li><a href="#">电影</a></li>
-                <li><a href="#">影院</a></li>
-                <li><a href="#">演出</a></li>
-                <li><a href="#">榜单</a></li>
-                <li><a href="#">热点</a></li>
-                <li><a href="#">商城</a></li>
+                <li><a href="movies.html">电影</a></li>
+                <li><a href="cinemas.html">影院</a></li>
+                <li><a href="shows.html">演出</a></li>
+                <li><a href="ranking.html">榜单</a></li>
+                <li><a href="hot.html">热点</a></li>
+                <li><a href="mall.html">商城</a></li>
             </ul>
             <div class="app">
                 <div class="down"> APP下载</div>
@@ -189,17 +329,53 @@
             </div>
             <div class="searchBox">
                 <input type="text" name="search" id="search" placeholder="找片、找影院、找演员">
-                <button></button>
-            </div>
-            <div class="user">
-                <div class="auth-buttons">
-                    <a href="login.html" class="login-btn">登录</a>
-                    <a href="register.html" class="register-btn">注册</a>
-                </div>
+                <button onclick="window.location.href='search.html?q=' + encodeURIComponent(document.getElementById('search').value)"></button>
             </div>
         </div>
     </div>
     <!-- 导航栏结束 -->
+    <!-- 轮播图区域 -->
+    <div class="carousel-container">
+        <div class="carousel">
+            <div class="carousel-slide active">
+                <img src="images/mov.jpg" alt="电影海报1">
+            </div>
+            <div class="carousel-slide">
+                <img src="images/mov2.jpg" alt="电影海报2">
+            </div>
+            <div class="carousel-slide">
+                <img src="images/mov3.jpg" alt="电影海报3">
+            </div>
+            <div class="carousel-slide">
+                <img src="images/mov4.jpg" alt="电影海报4">
+            </div>
+            <div class="carousel-slide">
+                <img src="images/mov5.jpg" alt="电影海报5">
+            </div>
+            <div class="carousel-slide">
+                <img src="images/mov6.jpg" alt="电影海报6">
+            </div>
+            <div class="carousel-slide">
+                <img src="images/mov7.jpg" alt="电影海报7">
+            </div>
+            <div class="carousel-slide">
+                <img src="images/mov8.jpg" alt="电影海报8">
+            </div>
+        </div>
+        <button class="carousel-btn prev">❮</button>
+        <button class="carousel-btn next">❯</button>
+        <div class="carousel-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+    <!-- 轮播图区域结束 -->
     <!-- 网页主体 -->
     <div class="webmain">
         <!-- 左侧 -->
@@ -207,53 +383,51 @@
             <div class="hot">
                 <div class="subtitle">
                     <h2>正在热映（12部）</h2>
-                    <a href="#">全部&gt;</a>
+                    <div class="auth-buttons-main">
+                        <a href="login.html" class="login-text-btn">登录</a>
+                        <a href="register.html" class="register-text-btn">注册</a>
+                    </div>
+                    <a href="all-movies.html">全部&gt;</a>
                 </div>
                 <div class="movies">
                     <a href="#" class="first">
                         <img src="images/mov.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#">
                         <img src="images/mov2.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#">
                         <img src="images/mov3.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#">
                         <img src="images/mov4.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#" class="first">
                         <img src="images/mov5.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#">
                         <img src="images/mov6.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#">
                         <img src="images/mov7.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                     <a href="#">
                         <img src="images/mov8.jpg" alt="movies">
-                        <!-- 后续添加宽高限制 -->
                         <div>购票</div>
                     </a>
                 </div>
 
             </div>
         </div>
+        <!-- 分割线 -->
+        <div class="vertical-divider"></div>
         <!-- 右侧 -->
         <div class="rightside">
             <!-- 今日票房板块 -->
@@ -306,58 +480,8 @@
                 </div>
             </div>
             <!-- 今日票房板块结束 -->
-            <!-- 今日票房板块 -->
-            <div class="todayMoney">
-                <h2>今日票房</h2>
-                <div class="top1">
-                    <a href="#">
-                        <div class="firstImg">
-                            <img src="images/top.png" alt="top" class="top">
-                            <img src="images/top1.jpg" alt="top1post">
-                        </div>
-                        <div class="firstInfo">
-                            <h3>十年一品温如言</h3>
-                            <p>6666.66万</p>
-                        </div>
-                    </a>
-                </div>
-                <ul>
-                    <li><a href="#">
-                            <div class="num top3">2</div>
-                            <h3>好想爱你</h3>
-                            <div class="money">5555.55万</div>
-                        </a></li>
-                    <li><a href="#">
-                            <div class="num top3">3</div>
-                            <h3>不要忘记我爱你</h3>
-                            <div class="money">4444.44万</div>
-                        </a></li>
-                    <li><a href="#">
-                            <div class="num">4</div>
-                            <h3>长津湖</h3>
-                            <div class="money">3333.33万</div>
-                        </a></li>
-                    <li><a href="#">
-                            <div class="num">5</div>
-                            <h3>这个杀手</h3>
-                            <div class="money">2222.22万</div>
-                        </a></li>
-                </ul>
-                <div class="todayBigP">
-                    <div class="text">今日大盘</div>
-                    <div class="info">
-                        <div class="detail">
-                            <em>1.35</em>
-                            <p>亿</p>
-                            <a href="#">查看更多&gt;</a>
-                        </div>
-                        <div class="time">北京时间 09:09:06 &nbsp;&nbsp;&nbsp;猫眼专业版实时票房数据</div>
-                    </div>
-                </div>
-            </div>
-            <!-- 今日票房板块结束 -->
         </div>
-
+        <div class="bottom-divider"></div>
     </div>
     <!-- 网页底部栏 -->
     <div class="foot">

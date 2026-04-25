@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>榜单 - 小郭买票-专业电影票代购平台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loc = document.querySelector('.loc');
+            const dropdown = document.getElementById('provinceDropdown');
+            const locationText = document.querySelector('.location');
+
+            loc.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+            });
+
+            const provinceItems = dropdown.querySelectorAll('.province-item');
+            provinceItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    locationText.textContent = this.textContent;
+                    dropdown.style.display = 'none';
+                });
+            });
+
+            document.addEventListener('click', function() {
+                dropdown.style.display = 'none';
+            });
+        });
+    </script>
+    <!-- 导航栏 -->
+    <div class="nav">
+        <div class="typeArea">
+            <img src="images/logo.png" alt="logo" class="logo">
+            <div class="loc">
+                <div class="location">北京</div>
+                <div class="triangle"></div>
+            </div>
+            <div id="provinceDropdown" class="province-dropdown">
+                <div class="province-group">
+                    <div class="province-title">直辖市</div>
+                    <div class="province-item">北京</div>
+                    <div class="province-item">上海</div>
+                    <div class="province-item">天津</div>
+                    <div class="province-item">重庆</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华北地区</div>
+                    <div class="province-item">河北</div>
+                    <div class="province-item">山西</div>
+                    <div class="province-item">内蒙古</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">东北地区</div>
+                    <div class="province-item">辽宁</div>
+                    <div class="province-item">吉林</div>
+                    <div class="province-item">黑龙江</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华东地区</div>
+                    <div class="province-item">江苏</div>
+                    <div class="province-item">浙江</div>
+                    <div class="province-item">安徽</div>
+                    <div class="province-item">福建</div>
+                    <div class="province-item">江西</div>
+                    <div class="province-item">山东</div>
+                    <div class="province-item">台湾</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华中地区</div>
+                    <div class="province-item">河南</div>
+                    <div class="province-item">湖北</div>
+                    <div class="province-item">湖南</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华南地区</div>
+                    <div class="province-item">广东</div>
+                    <div class="province-item">广西</div>
+                    <div class="province-item">海南</div>
+                    <div class="province-item">香港</div>
+                    <div class="province-item">澳门</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">西南地区</div>
+                    <div class="province-item">四川</div>
+                    <div class="province-item">贵州</div>
+                    <div class="province-item">云南</div>
+                    <div class="province-item">西藏</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">西北地区</div>
+                    <div class="province-item">陕西</div>
+                    <div class="province-item">甘肃</div>
+                    <div class="province-item">青海</div>
+                    <div class="province-item">宁夏</div>
+                    <div class="province-item">新疆</div>
+                </div>
+            </div>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="movies.html">电影</a></li>
+                <li><a href="cinemas.html">影院</a></li>
+                <li><a href="shows.html">演出</a></li>
+                <li class="selected"><a href="ranking.html">榜单</a></li>
+                <li><a href="hot.html">热点</a></li>
+                <li><a href="mall.html">商城</a></li>
+            </ul>
+            <div class="app">
+                <div class="down"> APP下载</div>
+                <div class="triangle"></div>
+                <div class="app-qrcode">
+                    <div class="qrcode-box">
+                        <div class="qrcode-title">扫码下载APP</div>
+                        <div class="qrcode-img">
+                            <svg width="150" height="150" viewBox="0 0 150 150">
+                                <rect width="150" height="150" fill="#fff"/>
+                                <g fill="#000">
+                                    <rect x="10" y="10" width="20" height="20"/>
+                                    <rect x="10" y="120" width="20" height="20"/>
+                                    <rect x="120" y="10" width="20" height="20"/>
+                                    <rect x="15" y="15" width="10" height="10" fill="#fff"/>
+                                    <rect x="125" y="15" width="10" height="10" fill="#fff"/>
+                                    <rect x="15" y="125" width="10" height="10" fill="#fff"/>
+                                    <rect x="19" y="19" width="2" height="2"/>
+                                    <rect x="129" y="19" width="2" height="2"/>
+                                    <rect x="19" y="129" width="2" height="2"/>
+                                    <rect x="40" y="10" width="5" height="5"/>
+                                    <rect x="50" y="10" width="5" height="5"/>
+                                    <rect x="60" y="10" width="5" height="5"/>
+                                    <rect x="70" y="10" width="5" height="5"/>
+                                    <rect x="80" y="10" width="5" height="5"/>
+                                    <rect x="40" y="20" width="5" height="5"/>
+                                    <rect x="55" y="20" width="5" height="5"/>
+                                    <rect x="70" y="20" width="5" height="5"/>
+                                    <rect x="85" y="20" width="5" height="5"/>
+                                    <rect x="45" y="30" width="5" height="5"/>
+                                    <rect x="55" y="30" width="5" height="5"/>
+                                    <rect x="70" y="30" width="5" height="5"/>
+                                    <rect x="85" y="30" width="5" height="5"/>
+                                    <rect x="40" y="40" width="5" height="5"/>
+                                    <rect x="50" y="40" width="5" height="5"/>
+                                    <rect x="60" y="40" width="5" height="5"/>
+                                    <rect x="75" y="40" width="5" height="5"/>
+                                    <rect x="85" y="40" width="5" height="5"/>
+                                    <rect x="45" y="50" width="5" height="5"/>
+                                    <rect x="60" y="50" width="5" height="5"/>
+                                    <rect x="75" y="50" width="5" height="5"/>
+                                    <rect x="85" y="50" width="5" height="5"/>
+                                    <rect x="40" y="60" width="5" height="5"/>
+                                    <rect x="55" y="60" width="5" height="5"/>
+                                    <rect x="70" y="60" width="5" height="5"/>
+                                    <rect x="85" y="60" width="5" height="5"/>
+                                    <rect x="45" y="70" width="5" height="5"/>
+                                    <rect x="55" y="70" width="5" height="5"/>
+                                    <rect x="65" y="70" width="5" height="5"/>
+                                    <rect x="80" y="70" width="5" height="5"/>
+                                    <rect x="10" y="40" width="5" height="5"/>
+                                    <rect x="20" y="40" width="5" height="5"/>
+                                    <rect x="10" y="50" width="5" height="5"/>
+                                    <rect x="25" y="50" width="5" height="5"/>
+                                    <rect x="15" y="60" width="5" height="5"/>
+                                    <rect x="25" y="60" width="5" height="5"/>
+                                    <rect x="10" y="70" width="5" height="5"/>
+                                    <rect x="20" y="70" width="5" height="5"/>
+                                    <rect x="100" y="40" width="5" height="5"/>
+                                    <rect x="110" y="40" width="5" height="5"/>
+                                    <rect x="105" y="50" width="5" height="5"/>
+                                    <rect x="120" y="50" width="5" height="5"/>
+                                    <rect x="100" y="60" width="5" height="5"/>
+                                    <rect x="115" y="60" width="5" height="5"/>
+                                    <rect x="105" y="70" width="5" height="5"/>
+                                    <rect x="120" y="70" width="5" height="5"/>
+                                    <rect x="10" y="80" width="5" height="5"/>
+                                    <rect x="20" y="80" width="5" height="5"/>
+                                    <rect x="30" y="80" width="5" height="5"/>
+                                    <rect x="10" y="90" width="5" height="5"/>
+                                    <rect x="25" y="90" width="5" height="5"/>
+                                    <rect x="15" y="100" width="5" height="5"/>
+                                    <rect x="30" y="100" width="5" height="5"/>
+                                    <rect x="10" y="110" width="5" height="5"/>
+                                    <rect x="25" y="110" width="5" height="5"/>
+                                    <rect x="40" y="80" width="5" height="5"/>
+                                    <rect x="50" y="80" width="5" height="5"/>
+                                    <rect x="65" y="80" width="5" height="5"/>
+                                    <rect x="80" y="80" width="5" height="5"/>
+                                    <rect x="45" y="90" width="5" height="5"/>
+                                    <rect x="60" y="90" width="5" height="5"/>
+                                    <rect x="75" y="90" width="5" height="5"/>
+                                    <rect x="85" y="90" width="5" height="5"/>
+                                    <rect x="40" y="100" width="5" height="5"/>
+                                    <rect x="55" y="100" width="5" height="5"/>
+                                    <rect x="70" y="100" width="5" height="5"/>
+                                    <rect x="80" y="100" width="5" height="5"/>
+                                    <rect x="45" y="110" width="5" height="5"/>
+                                    <rect x="60" y="110" width="5" height="5"/>
+                                    <rect x="75" y="110" width="5" height="5"/>
+                                    <rect x="85" y="110" width="5" height="5"/>
+                                    <rect x="100" y="80" width="5" height="5"/>
+                                    <rect x="115" y="80" width="5" height="5"/>
+                                    <rect x="105" y="90" width="5" height="5"/>
+                                    <rect x="120" y="90" width="5" height="5"/>
+                                    <rect x="100" y="100" width="5" height="5"/>
+                                    <rect x="115" y="100" width="5" height="5"/>
+                                    <rect x="105" y="110" width="5" height="5"/>
+                                    <rect x="120" y="110" width="5" height="5"/>
+                                    <rect x="40" y="120" width="5" height="5"/>
+                                    <rect x="50" y="120" width="5" height="5"/>
+                                    <rect x="60" y="120" width="5" height="5"/>
+                                    <rect x="70" y="120" width="5" height="5"/>
+                                    <rect x="80" y="120" width="5" height="5"/>
+                                    <rect x="40" y="130" width="5" height="5"/>
+                                    <rect x="55" y="130" width="5" height="5"/>
+                                    <rect x="70" y="130" width="5" height="5"/>
+                                    <rect x="85" y="130" width="5" height="5"/>
+                                    <rect x="100" y="120" width="5" height="5"/>
+                                    <rect x="110" y="120" width="5" height="5"/>
+                                    <rect x="105" y="130" width="5" height="5"/>
+                                    <rect x="120" y="130" width="5" height="5"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="qrcode-desc">新用户注册立减10元</div>
+                    </div>
+                </div>
+            </div>
+            <div class="searchBox">
+                <input type="text" name="search" id="search" placeholder="搜索电影、演员">
+                <button onclick="window.location.href='search.html?q=' + encodeURIComponent(document.getElementById('search').value)"></button>
+            </div>
+            <div class="auth-buttons-right">
+                <a href="login.html" class="login-btn">登录</a>
+                <a href="register.html" class="register-btn">注册</a>
+            </div>
+        </div>
+    </div>
+    <!-- 导航栏结束 -->
+    <!-- 网页主体 -->
+    <div class="webmain">
+        <!-- 榜单导航 -->
+        <div class="ranking-tabs">
+            <a href="#" class="tab-item active">票房榜</a>
+            <a href="#" class="tab-item">口碑榜</a>
+            <a href="#" class="tab-item">想看榜</a>
+            <a href="#" class="tab-item">热搜榜</a>
+        </div>
+        <!-- 榜单内容 -->
+        <div class="ranking-container">
+            <div class="ranking-section">
+                <h2 class="section-title">今日票房榜</h2>
+                <div class="ranking-list">
+                    <div class="ranking-item top-three">
+                        <div class="rank-num rank-1">1</div>
+                        <div class="rank-poster">
+                            <img src="images/mov.jpg" alt="电影海报">
+                        </div>
+                        <div class="rank-info">
+                            <h3>十年一品温如言</h3>
+                            <p class="rank-type">爱情 / 剧情</p>
+                            <div class="rank-stats">
+                                <span class="score">9.2</span>
+                                <span class="box-office">票房 6666.66万</span>
+                            </div>
+                        </div>
+                        <div class="rank-action">
+                            <button class="buy-ticket-btn">购票</button>
+                        </div>
+                    </div>
+                    <div class="ranking-item top-three">
+                        <div class="rank-num rank-2">2</div>
+                        <div class="rank-poster">
+                            <img src="images/mov2.jpg" alt="电影海报">
+                        </div>
+                        <div class="rank-info">
+                            <h3>好想爱你</h3>
+                            <p class="rank-type">爱情 / 喜剧</p>
+                            <div class="rank-stats">
+                                <span class="score">8.8</span>
+                                <span class="box-office">票房 5555.55万</span>
+                            </div>
+                        </div>
+                        <div class="rank-action">
+                            <button class="buy-ticket-btn">购票</button>
+                        </div>
+                    </div>
+                    <div class="ranking-item top-three">
+                        <div class="rank-num rank-3">3</div>
+                        <div class="rank-poster">
+                            <img src="images/mov3.jpg" alt="电影海报">
+                        </div>
+                        <div class="rank-info">
+                            <h3>不要忘记我爱你</h3>
+                            <p class="rank-type">爱情 / 剧情</p>
+                            <div class="rank-stats">
+                                <span class="score">8.5</span>
+                                <span class="box-office">票房 4444.44万</span>
+                            </div>
+                        </div>
+                        <div class="rank-action">
+                            <button class="buy-ticket-btn">购票</button>
+                        </div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-num">4</div>
+                        <div class="rank-poster">
+                            <img src="images/mov4.jpg" alt="电影海报">
+                        </div>
+                        <div class="rank-info">
+                            <h3>长津湖</h3>
+                            <p class="rank-type">战争 / 历史</p>
+                            <div class="rank-stats">
+                                <span class="score">9.5</span>
+                                <span class="box-office">票房 3333.33万</span>
+                            </div>
+                        </div>
+                        <div class="rank-action">
+                            <button class="buy-ticket-btn">购票</button>
+                        </div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-num">5</div>
+                        <div class="rank-poster">
+                            <img src="images/mov5.jpg" alt="电影海报">
+                        </div>
+                        <div class="rank-info">
+                            <h3>这个杀手不太冷静</h3>
+                            <p class="rank-type">喜剧 / 动作</p>
+                            <div class="rank-stats">
+                                <span class="score">8.9</span>
+                                <span class="box-office">票房 2222.22万</span>
+                            </div>
+                        </div>
+                        <div class="rank-action">
+                            <button class="buy-ticket-btn">购票</button>
+                        </div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-num">6</div>
+                        <div class="rank-poster">
+                            <img src="images/mov6.jpg" alt="电影海报">
+                        </div>
+                        <div class="rank-info">
+                            <h3>奇迹·笨小孩</h3>
+                            <p class="rank-type">剧情 / 励志</p>
+                            <div class="rank-stats">
+                                <span class="score">9.1</span>
+                                <span class="box-office">票房 1888.88万</span>
+                            </div>
+                        </div>
+                        <div class="rank-action">
+                            <button class="buy-ticket-btn">购票</button>
+                        </div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-num">7</div>
+                        <div class="rank-poster">
+                            <img src="images/mov7.jpg" alt="电影海报">
+                        </div>
+                        <div class="rank-info">
+                            <h3>四海</h3>
+                            <p class="rank-type">喜剧 / 爱情</p>
+                            <div class="rank-stats">
+                                <span class="score">8.3</span>
+                                <span class="box-office">票房 1555.55万</span>
+                            </div>
+                        </div>
+                        <div class="rank-action">
+                            <button class="buy-ticket-btn">购票</button>
+                        </div>
+                    </div>
+                    <div class="ranking-item">
+                        <div class="rank-num">8</div>
+                        <div class="rank-poster">
+                            <img src="images/mov8.jpg" alt="电影海报">
+                        </div>
+                        <div class="rank-info">
+                            <h3>狙击手</h3>
+                            <p class="rank-type">战争 / 动作</p>
+                            <div class="rank-stats">
+                                <span class="score">9.0</span>
+                                <span class="box-office">票房 1222.22万</span>
+                            </div>
+                        </div>
+                        <div class="rank-action">
+                            <button class="buy-ticket-btn">购票</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="ranking-section">
+                <h2 class="section-title">口碑榜 Top 10</h2>
+                <div class="ranking-list">
+                    <div class="ranking-item top-three">
+                        <div class="rank-num rank-1">1</div>
+                        <div class="rank-poster">
+                            <img src="images/mov4.jpg" alt="电影海报">
+                        </div>
+                        <div class="rank-info">
+                            <h3>长津湖</h3>
+                            <p class="rank-type">战争 / 历史</p>
+                            <div class="rank-stats">
+                                <span class="score">9.8</span>
+                                <span class="box-office">评分</span>
+                            </div>
+                        </div>
+                        <div class="rank-action">
+                            <button class="buy-ticket-btn">购票</button>
+                        </div>
+                    </div>
+                    <div class="ranking-item top-three">
+                        <div class="rank-num rank-2">2</div>
+                        <div class="rank-poster">
+                            <img src="images/mov.jpg" alt="电影海报">
+                        </div>
+                        <div class="rank-info">
+                            <h3>十年一品温如言</h3>
+                            <p class="rank-type">爱情 / 剧情</p>
+                            <div class="rank-stats">
+                                <span class="score">9.2</span>
+                                <span class="box-office">评分</span>
+                            </div>
+                        </div>
+                        <div class="rank-action">
+                            <button class="buy-ticket-btn">购票</button>
+                        </div>
+                    </div>
+                    <div class="ranking-item top-three">
+                        <div class="rank-num rank-3">3</div>
+                        <div class="rank-poster">
+                            <img src="images/mov8.jpg" alt="电影海报">
+                        </div>
+                        <div class="rank-info">
+                            <h3>狙击手</h3>
+                            <p class="rank-type">战争 / 动作</p>
+                            <div class="rank-stats">
+                                <span class="score">9.1</span>
+                                <span class="box-office">评分</span>
+                            </div>
+                        </div>
+                        <div class="rank-action">
+                            <button class="buy-ticket-btn">购票</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 网页底部栏 -->
+    <div class="foot">
+        <div class="text">
+            <div class="redLink">
+                <h3>关于猫眼:</h3>
+                <a href="">关于我们</a>|
+                <a href="">管理团队</a>|
+                <a href="">投资者关系</a>
+                <h3>友情链接:</h3>
+                <a href="">美团网</a>|
+                <a href="">格瓦拉</a>|
+                <a href="">美团下载</a>|
+                <a href="">欢喜首映</a>
+            </div>
+
+            <p>
+                用户举报/涉未成年人有害信息举报邮箱：tousujubao@meituan.com 舞弊线索举报邮箱：wubijubao@maoyan.com
+            </p>
+            <p>
+                中华人民共和国增值电信业务经营许可证 京B2-20190350 | 营业性演出许可证 京演（机构）（2019）4094号
+            </p>
+
+            <p>广播电视节目制作经营许可证 （京）字第08478号 | 网络文化经营许可证 京网文（2019）3837-369号</p>
+
+            <p>
+                猫眼用户服务协议 | 猫眼平台交易规则总则 | 隐私政策
+            </p>
+
+            <p>
+                京公网安备 11010102003232号 | 京ICP备16022489号-1
+            </p>
+            <p>
+                北京猫眼文化传媒有限公司
+            </p>
+            <p>
+                ©2022 猫眼电影 www.maoyan.com
+            </p>
+            <a href=""><img src="images/foot1.png" alt=""></a>
+            <a href=""><img src="images/foot2.png" alt=""></a>
+            <a href=""><img src="images/foot3.png" alt=""></a>
+        </div>
+    </div>
+</body>
+
+</html>
