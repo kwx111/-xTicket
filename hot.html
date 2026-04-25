@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>热点 - 小郭买票-专业电影票代购平台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loc = document.querySelector('.loc');
+            const dropdown = document.getElementById('provinceDropdown');
+            const locationText = document.querySelector('.location');
+
+            loc.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+            });
+
+            const provinceItems = dropdown.querySelectorAll('.province-item');
+            provinceItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    locationText.textContent = this.textContent;
+                    dropdown.style.display = 'none';
+                });
+            });
+
+            document.addEventListener('click', function() {
+                dropdown.style.display = 'none';
+            });
+        });
+    </script>
+    <!-- 导航栏 -->
+    <div class="nav">
+        <div class="typeArea">
+            <img src="images/logo.png" alt="logo" class="logo">
+            <div class="loc">
+                <div class="location">北京</div>
+                <div class="triangle"></div>
+            </div>
+            <div id="provinceDropdown" class="province-dropdown">
+                <div class="province-group">
+                    <div class="province-title">直辖市</div>
+                    <div class="province-item">北京</div>
+                    <div class="province-item">上海</div>
+                    <div class="province-item">天津</div>
+                    <div class="province-item">重庆</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华北地区</div>
+                    <div class="province-item">河北</div>
+                    <div class="province-item">山西</div>
+                    <div class="province-item">内蒙古</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">东北地区</div>
+                    <div class="province-item">辽宁</div>
+                    <div class="province-item">吉林</div>
+                    <div class="province-item">黑龙江</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华东地区</div>
+                    <div class="province-item">江苏</div>
+                    <div class="province-item">浙江</div>
+                    <div class="province-item">安徽</div>
+                    <div class="province-item">福建</div>
+                    <div class="province-item">江西</div>
+                    <div class="province-item">山东</div>
+                    <div class="province-item">台湾</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华中地区</div>
+                    <div class="province-item">河南</div>
+                    <div class="province-item">湖北</div>
+                    <div class="province-item">湖南</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华南地区</div>
+                    <div class="province-item">广东</div>
+                    <div class="province-item">广西</div>
+                    <div class="province-item">海南</div>
+                    <div class="province-item">香港</div>
+                    <div class="province-item">澳门</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">西南地区</div>
+                    <div class="province-item">四川</div>
+                    <div class="province-item">贵州</div>
+                    <div class="province-item">云南</div>
+                    <div class="province-item">西藏</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">西北地区</div>
+                    <div class="province-item">陕西</div>
+                    <div class="province-item">甘肃</div>
+                    <div class="province-item">青海</div>
+                    <div class="province-item">宁夏</div>
+                    <div class="province-item">新疆</div>
+                </div>
+            </div>
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="movies.html">电影</a></li>
+                <li><a href="cinemas.html">影院</a></li>
+                <li><a href="shows.html">演出</a></li>
+                <li><a href="ranking.html">榜单</a></li>
+                <li class="selected"><a href="hot.html">热点</a></li>
+                <li><a href="mall.html">商城</a></li>
+            </ul>
+            <div class="app">
+                <div class="down"> APP下载</div>
+                <div class="triangle"></div>
+                <div class="app-qrcode">
+                    <div class="qrcode-box">
+                        <div class="qrcode-title">扫码下载APP</div>
+                        <div class="qrcode-img">
+                            <svg width="150" height="150" viewBox="0 0 150 150">
+                                <rect width="150" height="150" fill="#fff"/>
+                                <g fill="#000">
+                                    <rect x="10" y="10" width="20" height="20"/>
+                                    <rect x="10" y="120" width="20" height="20"/>
+                                    <rect x="120" y="10" width="20" height="20"/>
+                                    <rect x="15" y="15" width="10" height="10" fill="#fff"/>
+                                    <rect x="125" y="15" width="10" height="10" fill="#fff"/>
+                                    <rect x="15" y="125" width="10" height="10" fill="#fff"/>
+                                    <rect x="19" y="19" width="2" height="2"/>
+                                    <rect x="129" y="19" width="2" height="2"/>
+                                    <rect x="19" y="129" width="2" height="2"/>
+                                    <rect x="40" y="10" width="5" height="5"/>
+                                    <rect x="50" y="10" width="5" height="5"/>
+                                    <rect x="60" y="10" width="5" height="5"/>
+                                    <rect x="70" y="10" width="5" height="5"/>
+                                    <rect x="80" y="10" width="5" height="5"/>
+                                    <rect x="40" y="20" width="5" height="5"/>
+                                    <rect x="55" y="20" width="5" height="5"/>
+                                    <rect x="70" y="20" width="5" height="5"/>
+                                    <rect x="85" y="20" width="5" height="5"/>
+                                    <rect x="45" y="30" width="5" height="5"/>
+                                    <rect x="55" y="30" width="5" height="5"/>
+                                    <rect x="70" y="30" width="5" height="5"/>
+                                    <rect x="85" y="30" width="5" height="5"/>
+                                    <rect x="40" y="40" width="5" height="5"/>
+                                    <rect x="50" y="40" width="5" height="5"/>
+                                    <rect x="60" y="40" width="5" height="5"/>
+                                    <rect x="75" y="40" width="5" height="5"/>
+                                    <rect x="85" y="40" width="5" height="5"/>
+                                    <rect x="45" y="50" width="5" height="5"/>
+                                    <rect x="60" y="50" width="5" height="5"/>
+                                    <rect x="75" y="50" width="5" height="5"/>
+                                    <rect x="85" y="50" width="5" height="5"/>
+                                    <rect x="40" y="60" width="5" height="5"/>
+                                    <rect x="55" y="60" width="5" height="5"/>
+                                    <rect x="70" y="60" width="5" height="5"/>
+                                    <rect x="85" y="60" width="5" height="5"/>
+                                    <rect x="45" y="70" width="5" height="5"/>
+                                    <rect x="55" y="70" width="5" height="5"/>
+                                    <rect x="65" y="70" width="5" height="5"/>
+                                    <rect x="80" y="70" width="5" height="5"/>
+                                    <rect x="10" y="40" width="5" height="5"/>
+                                    <rect x="20" y="40" width="5" height="5"/>
+                                    <rect x="10" y="50" width="5" height="5"/>
+                                    <rect x="25" y="50" width="5" height="5"/>
+                                    <rect x="15" y="60" width="5" height="5"/>
+                                    <rect x="25" y="60" width="5" height="5"/>
+                                    <rect x="10" y="70" width="5" height="5"/>
+                                    <rect x="20" y="70" width="5" height="5"/>
+                                    <rect x="100" y="40" width="5" height="5"/>
+                                    <rect x="110" y="40" width="5" height="5"/>
+                                    <rect x="105" y="50" width="5" height="5"/>
+                                    <rect x="120" y="50" width="5" height="5"/>
+                                    <rect x="100" y="60" width="5" height="5"/>
+                                    <rect x="115" y="60" width="5" height="5"/>
+                                    <rect x="105" y="70" width="5" height="5"/>
+                                    <rect x="120" y="70" width="5" height="5"/>
+                                    <rect x="10" y="80" width="5" height="5"/>
+                                    <rect x="20" y="80" width="5" height="5"/>
+                                    <rect x="30" y="80" width="5" height="5"/>
+                                    <rect x="10" y="90" width="5" height="5"/>
+                                    <rect x="25" y="90" width="5" height="5"/>
+                                    <rect x="15" y="100" width="5" height="5"/>
+                                    <rect x="30" y="100" width="5" height="5"/>
+                                    <rect x="10" y="110" width="5" height="5"/>
+                                    <rect x="25" y="110" width="5" height="5"/>
+                                    <rect x="40" y="80" width="5" height="5"/>
+                                    <rect x="50" y="80" width="5" height="5"/>
+                                    <rect x="65" y="80" width="5" height="5"/>
+                                    <rect x="80" y="80" width="5" height="5"/>
+                                    <rect x="45" y="90" width="5" height="5"/>
+                                    <rect x="60" y="90" width="5" height="5"/>
+                                    <rect x="75" y="90" width="5" height="5"/>
+                                    <rect x="85" y="90" width="5" height="5"/>
+                                    <rect x="40" y="100" width="5" height="5"/>
+                                    <rect x="55" y="100" width="5" height="5"/>
+                                    <rect x="70" y="100" width="5" height="5"/>
+                                    <rect x="80" y="100" width="5" height="5"/>
+                                    <rect x="45" y="110" width="5" height="5"/>
+                                    <rect x="60" y="110" width="5" height="5"/>
+                                    <rect x="75" y="110" width="5" height="5"/>
+                                    <rect x="85" y="110" width="5" height="5"/>
+                                    <rect x="100" y="80" width="5" height="5"/>
+                                    <rect x="115" y="80" width="5" height="5"/>
+                                    <rect x="105" y="90" width="5" height="5"/>
+                                    <rect x="120" y="90" width="5" height="5"/>
+                                    <rect x="100" y="100" width="5" height="5"/>
+                                    <rect x="115" y="100" width="5" height="5"/>
+                                    <rect x="105" y="110" width="5" height="5"/>
+                                    <rect x="120" y="110" width="5" height="5"/>
+                                    <rect x="40" y="120" width="5" height="5"/>
+                                    <rect x="50" y="120" width="5" height="5"/>
+                                    <rect x="60" y="120" width="5" height="5"/>
+                                    <rect x="70" y="120" width="5" height="5"/>
+                                    <rect x="80" y="120" width="5" height="5"/>
+                                    <rect x="40" y="130" width="5" height="5"/>
+                                    <rect x="55" y="130" width="5" height="5"/>
+                                    <rect x="70" y="130" width="5" height="5"/>
+                                    <rect x="85" y="130" width="5" height="5"/>
+                                    <rect x="100" y="120" width="5" height="5"/>
+                                    <rect x="110" y="120" width="5" height="5"/>
+                                    <rect x="105" y="130" width="5" height="5"/>
+                                    <rect x="120" y="130" width="5" height="5"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="qrcode-desc">新用户注册立减10元</div>
+                    </div>
+                </div>
+            </div>
+            <div class="searchBox">
+                <input type="text" name="search" id="search" placeholder="搜索新闻、资讯">
+                <button></button>
+            </div>
+            <div class="auth-buttons-right">
+                <a href="login.html" class="login-btn">登录</a>
+                <a href="register.html" class="register-btn">注册</a>
+            </div>
+        </div>
+    </div>
+    <!-- 导航栏结束 -->
+    <!-- 网页主体 -->
+    <div class="webmain">
+        <!-- 热点导航 -->
+        <div class="hot-tabs">
+            <a href="#" class="tab-item active">最新资讯</a>
+            <a href="#" class="tab-item">电影新闻</a>
+            <a href="#" class="tab-item">明星动态</a>
+            <a href="#" class="tab-item">预告片</a>
+        </div>
+        <!-- 热点内容 -->
+        <div class="hot-container">
+            <!-- 头条新闻 -->
+            <div class="hot-featured">
+                <div class="featured-left">
+                    <img src="images/mov.jpg" alt="头条新闻图片">
+                    <div class="featured-overlay">
+                        <h2>《十年一品温如言》票房破6亿，成为今年暑期档最大黑马</h2>
+                        <p>导演揭秘幕后故事，主演谈拍摄心路历程</p>
+                        <div class="featured-meta">
+                            <span>2024-08-15</span>
+                            <span>阅读量：156.8万</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="featured-right">
+                    <div class="hot-news-item small">
+                        <img src="images/mov2.jpg" alt="新闻图片">
+                        <div class="hot-news-info">
+                            <h3>《好想爱你》首映礼众星云集，口碑爆棚</h3>
+                            <p class="news-date">2024-08-14</p>
+                        </div>
+                    </div>
+                    <div class="hot-news-item small">
+                        <img src="images/mov3.jpg" alt="新闻图片">
+                        <div class="hot-news-info">
+                            <h3>《不要忘记我爱你》定档七夕，甜蜜预告发布</h3>
+                            <p class="news-date">2024-08-13</p>
+                        </div>
+                    </div>
+                    <div class="hot-news-item small">
+                        <img src="images/mov4.jpg" alt="新闻图片">
+                        <div class="hot-news-info">
+                            <h3>《长津湖》续集官宣开拍，原班人马回归</h3>
+                            <p class="news-date">2024-08-12</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 新闻列表 -->
+            <div class="hot-news-section">
+                <h2 class="section-title">最新资讯</h2>
+                <div class="hot-news-list">
+                    <div class="hot-news-item">
+                        <img src="images/mov5.jpg" alt="新闻图片">
+                        <div class="hot-news-info">
+                            <h3>《这个杀手不太冷静》续集正在筹备中，马丽魏翔再度合作</h3>
+                            <p class="news-summary">据悉，《这个杀手不太冷静》续集已进入剧本创作阶段，原班人马有望全部回归...</p>
+                            <div class="news-meta">
+                                <span class="news-source">猫眼娱乐</span>
+                                <span class="news-date">2024-08-15</span>
+                                <span class="news-views">12.5万阅读</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hot-news-item">
+                        <img src="images/mov6.jpg" alt="新闻图片">
+                        <div class="hot-news-info">
+                            <h3>《奇迹·笨小孩》导演文牧野新作曝光，聚焦新时代青年奋斗故事</h3>
+                            <p class="news-summary">文牧野导演透露，新作将继续关注现实题材，讲述当代年轻人在大城市追逐梦想的故事...</p>
+                            <div class="news-meta">
+                                <span class="news-source">电影资讯</span>
+                                <span class="news-date">2024-08-14</span>
+                                <span class="news-views">9.8万阅读</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hot-news-item">
+                        <img src="images/mov7.jpg" alt="新闻图片">
+                        <div class="hot-news-info">
+                            <h3>《四海》票房破15亿，韩寒导演风格引发热议</h3>
+                            <p class="news-summary">韩寒导演的《四海》上映后票房一路飘红，但其独特的叙事风格也引发了观众的热烈讨论...</p>
+                            <div class="news-meta">
+                                <span class="news-source">娱乐周刊</span>
+                                <span class="news-date">2024-08-13</span>
+                                <span class="news-views">8.2万阅读</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hot-news-item">
+                        <img src="images/mov8.jpg" alt="新闻图片">
+                        <div class="hot-news-info">
+                            <h3>《狙击手》获金鸡奖最佳导演提名，张艺谋谈创作初心</h3>
+                            <p class="news-summary">张艺谋导演的《狙击手》获得金鸡奖多项提名，张导在专访中分享了这部电影的创作心路...</p>
+                            <div class="news-meta">
+                                <span class="news-source">电影评论</span>
+                                <span class="news-date">2024-08-12</span>
+                                <span class="news-views">15.3万阅读</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hot-news-item">
+                        <img src="images/mov.jpg" alt="新闻图片">
+                        <div class="hot-news-info">
+                            <h3>暑期档总票房突破百亿，国产电影表现亮眼</h3>
+                            <p class="news-summary">据猫眼专业版数据，2024年暑期档总票房已突破100亿元，其中国产电影贡献了超过85%的票房...</p>
+                            <div class="news-meta">
+                                <span class="news-source">猫眼专业版</span>
+                                <span class="news-date">2024-08-11</span>
+                                <span class="news-views">25.6万阅读</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 网页底部栏 -->
+    <div class="foot">
+        <div class="text">
+            <div class="redLink">
+                <h3>关于猫眼:</h3>
+                <a href="">关于我们</a>|
+                <a href="">管理团队</a>|
+                <a href="">投资者关系</a>
+                <h3>友情链接:</h3>
+                <a href="">美团网</a>|
+                <a href="">格瓦拉</a>|
+                <a href="">美团下载</a>|
+                <a href="">欢喜首映</a>
+            </div>
+
+            <p>
+                用户举报/涉未成年人有害信息举报邮箱：tousujubao@meituan.com 舞弊线索举报邮箱：wubijubao@maoyan.com
+            </p>
+            <p>
+                中华人民共和国增值电信业务经营许可证 京B2-20190350 | 营业性演出许可证 京演（机构）（2019）4094号
+            </p>
+
+            <p>广播电视节目制作经营许可证 （京）字第08478号 | 网络文化经营许可证 京网文（2019）3837-369号</p>
+
+            <p>
+                猫眼用户服务协议 | 猫眼平台交易规则总则 | 隐私政策
+            </p>
+
+            <p>
+                京公网安备 11010102003232号 | 京ICP备16022489号-1
+            </p>
+            <p>
+                北京猫眼文化传媒有限公司
+            </p>
+            <p>
+                ©2022 猫眼电影 www.maoyan.com
+            </p>
+            <a href=""><img src="images/foot1.png" alt=""></a>
+            <a href=""><img src="images/foot2.png" alt=""></a>
+            <a href=""><img src="images/foot3.png" alt=""></a>
+        </div>
+    </div>
+</body>
+
+</html>
