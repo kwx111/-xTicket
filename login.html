@@ -45,21 +45,64 @@
                 <div class="triangle"></div>
             </div>
             <div id="provinceDropdown" class="province-dropdown">
-                <div class="province-item">北京</div>
-                <div class="province-item">上海</div>
-                <div class="province-item">广东</div>
-                <div class="province-item">江苏</div>
-                <div class="province-item">浙江</div>
-                <div class="province-item">四川</div>
-                <div class="province-item">湖北</div>
-                <div class="province-item">湖南</div>
-                <div class="province-item">山东</div>
-                <div class="province-item">河南</div>
-                <div class="province-item">河北</div>
-                <div class="province-item">辽宁</div>
-                <div class="province-item">陕西</div>
-                <div class="province-item">重庆</div>
-                <div class="province-item">天津</div>
+                <div class="province-group">
+                    <div class="province-title">直辖市</div>
+                    <div class="province-item">北京</div>
+                    <div class="province-item">上海</div>
+                    <div class="province-item">天津</div>
+                    <div class="province-item">重庆</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华北地区</div>
+                    <div class="province-item">河北</div>
+                    <div class="province-item">山西</div>
+                    <div class="province-item">内蒙古</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">东北地区</div>
+                    <div class="province-item">辽宁</div>
+                    <div class="province-item">吉林</div>
+                    <div class="province-item">黑龙江</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华东地区</div>
+                    <div class="province-item">江苏</div>
+                    <div class="province-item">浙江</div>
+                    <div class="province-item">安徽</div>
+                    <div class="province-item">福建</div>
+                    <div class="province-item">江西</div>
+                    <div class="province-item">山东</div>
+                    <div class="province-item">台湾</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华中地区</div>
+                    <div class="province-item">河南</div>
+                    <div class="province-item">湖北</div>
+                    <div class="province-item">湖南</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">华南地区</div>
+                    <div class="province-item">广东</div>
+                    <div class="province-item">广西</div>
+                    <div class="province-item">海南</div>
+                    <div class="province-item">香港</div>
+                    <div class="province-item">澳门</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">西南地区</div>
+                    <div class="province-item">四川</div>
+                    <div class="province-item">贵州</div>
+                    <div class="province-item">云南</div>
+                    <div class="province-item">西藏</div>
+                </div>
+                <div class="province-group">
+                    <div class="province-title">西北地区</div>
+                    <div class="province-item">陕西</div>
+                    <div class="province-item">甘肃</div>
+                    <div class="province-item">青海</div>
+                    <div class="province-item">宁夏</div>
+                    <div class="province-item">新疆</div>
+                </div>
             </div>
             <ul>
                 <li><a href="index.html">首页</a></li>
@@ -190,13 +233,11 @@
             </div>
             <div class="searchBox">
                 <input type="text" name="search" id="search" placeholder="找片、找影院、找演员">
-                <button></button>
+                <button onclick="window.location.href='search.html?q=' + encodeURIComponent(document.getElementById('search').value)"></button>
             </div>
-            <div class="user">
-                <div class="auth-buttons">
-                    <a href="login.html" class="login-btn">登录</a>
-                    <a href="register.html" class="register-btn">注册</a>
-                </div>
+            <div class="auth-buttons-right">
+                <a href="login.html" class="login-btn">登录</a>
+                <a href="register.html" class="register-btn">注册</a>
             </div>
         </div>
     </div>
